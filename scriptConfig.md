@@ -63,6 +63,58 @@ requires: SCDF_UsePywal = true & SCDF_PywalShell = true
 #### SCDF_PywalDiscordHook
 Whether to update the pywal discord theme (requires a theme loader for discord)
 
-type: boolean
+type: boolean  
 default: false
 requires: SCDF_UsePywal = true
+
+### Shell
+The settings here affect the shell specific configuration options, this unifies all the configs from the individual shells.
+
+#### SCDF_ManPager
+What program to use for man, if empty uses system default (usually less).  
+WARNING: While you can use standard vim, it is recomended to use neovim instead as it improves over vim in various ways.
+
+type: string  
+default: "bat"  
+supported: bat, nvim, vim, less
+
+#### SCDF_ScriptsInShell
+Whether to add the scripts directory to your path.
+
+type: boolean  
+default: false
+
+#### SCDF_UseTheFuck
+Whether to enable The Fuck, depends on TheFuck being installed.
+
+type: boolean  
+default: false
+
+#### SCDF_LocalBinPath
+Whether to add "$HOME/.local/bin/" to $PATH
+
+type: boolean  
+default: false
+
+#### SCDF_LsProvider
+What backend command to use for `ls`, `lsa`, `ll`, and `lla`, if empty system default is used  
+INFO: if you want the icons make sure to set `$SCDF_UseNerd=true`
+
+type: string  
+default: "lsd"
+supported: "ls", "lsd", "exa"
+
+### Zsh
+This is zsh specific configuration, this mainly includes suggestions and syntax highlighting.
+
+#### SCDF_AutoSuggestions
+Whether to enable autosuggestions.
+
+type: boolean  
+default: true
+
+#### SCDF_SyntaxHighlight
+Whether to enable syntax highlighting
+
+type: boolean  
+default: true
